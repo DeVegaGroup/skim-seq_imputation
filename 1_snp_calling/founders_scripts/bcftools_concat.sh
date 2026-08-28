@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --mem 100G -c4 -p ei-medium
+
+export TMPDIR=$PWD
+source bcftools-1.15.1_CBG
+
+bcftools concat Chromosome_*.diploid.vcf.gz.snps_filtered.vcf.gz.biallelicSNPS_notuncall_nomissing.vcf.gz | \
+bcftools sort -m 70G -Oz -o all_Chromosomes.diploid.vcf.gz.snps_filtered.vcf.gz.biallelicSNPS_notuncall_nomissing.vcf.gz
+
+
+
+
+
+
+
